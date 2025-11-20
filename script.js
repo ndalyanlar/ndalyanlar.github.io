@@ -1,15 +1,173 @@
+// Language System
+const translations = {
+    en: {
+        nav: {
+            home: 'Home',
+            projects: 'Projects',
+            contact: 'Contact'
+        },
+        hero: {
+            greeting: "Hello, I'm",
+            description: "Mobile application developer and Flutter specialist. I develop modern and high-performance mobile applications with a focus on user experience.",
+            projects: "My Projects",
+            contact: "Contact"
+        },
+        typing: [
+            'Mobile Application Developer',
+            'Flutter & iOS Specialist',
+            'UI/UX Enthusiast',
+            'Problem Solver'
+        ],
+        projects: {
+            title: "My Projects",
+            subtitle: "Published mobile applications on the App Store",
+            viewAppStore: "View on App Store →",
+            ants: {
+                description: "A fun casual game where you smash bugs to protect your cake. Built with Flutter Flame Game Engine."
+            },
+            followscope: {
+                description: "Analyze your Instagram account in depth. Access detailed information such as follower statistics, engagement data, and content performance."
+            },
+            blockpuzzle: {
+                description: "Classic block puzzle experience redesigned with modern visuals and fluid animations."
+            },
+            election: {
+                description: "Interactive simulation app where users experience election dynamics."
+            },
+            applepie: {
+                description: "A relaxing casual game about timing, baking, and fun animation effects."
+            }
+        },
+        contact: {
+            title: "Contact",
+            subtitle: "Get in touch with me for your projects"
+        },
+        footer: {
+            rights: "All rights reserved"
+        }
+    },
+    tr: {
+        nav: {
+            home: 'Ana Sayfa',
+            projects: 'Projeler',
+            contact: 'İletişim'
+        },
+        hero: {
+            greeting: "Merhaba, Ben",
+            description: "Mobil uygulama geliştirici ve Flutter uzmanı. Kullanıcı deneyimini ön planda tutan, modern ve performanslı mobil uygulamalar geliştiriyorum.",
+            projects: "Projelerim",
+            contact: "İletişim"
+        },
+        typing: [
+            'Mobil Uygulama Geliştirici',
+            'Flutter & iOS Uzmanı',
+            'UI/UX Meraklısı',
+            'Problem Çözücü'
+        ],
+        projects: {
+            title: "Projelerim",
+            subtitle: "App Store'da yayınlanmış mobil uygulamalarım",
+            viewAppStore: "App Store'da Görüntüle →",
+            ants: {
+                description: "Kekinizi korumak için böcekleri ezen eğlenceli bir casual oyun. Flutter Flame Game Engine ile geliştirildi."
+            },
+            followscope: {
+                description: "Instagram hesabınızı derinlemesine analiz edin. Takipçi istatistikleri, etkileşim verileri ve içerik performansı gibi detaylı bilgilere erişin."
+            },
+            blockpuzzle: {
+                description: "Modern görsel tasarım ve akıcı animasyonlarla yeniden tasarlanmış klasik blok bulmaca deneyimi."
+            },
+            election: {
+                description: "Kullanıcıların seçim dinamiklerini deneyimlediği interaktif simülasyon uygulaması."
+            },
+            applepie: {
+                description: "Zamanlama, pişirme ve eğlenceli animasyon efektleri içeren rahatlatıcı bir casual oyun."
+            }
+        },
+        contact: {
+            title: "İletişim",
+            subtitle: "Projeleriniz için benimle iletişime geçin"
+        },
+        footer: {
+            rights: "Tüm hakları saklıdır"
+        }
+    }
+};
+
+// Get saved language or default to English
+let currentLang = localStorage.getItem('language') || 'en';
+
+// Update HTML lang attribute
+document.documentElement.lang = currentLang;
+
+// Translation function
+function translate(key) {
+    const keys = key.split('.');
+    let value = translations[currentLang];
+    for (const k of keys) {
+        value = value?.[k];
+    }
+    return value || key;
+}
+
+// Update all translatable elements
+function updateLanguage() {
+    document.documentElement.lang = currentLang;
+    
+    // Update all elements with data-i18n attribute
+    document.querySelectorAll('[data-i18n]').forEach(element => {
+        const key = element.getAttribute('data-i18n');
+        const translation = translate(key);
+        if (translation) {
+            element.textContent = translation;
+        }
+    });
+    
+    // Update language buttons
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        if (btn.getAttribute('data-lang') === currentLang) {
+            btn.classList.add('active');
+        } else {
+            btn.classList.remove('active');
+        }
+    });
+    
+    // Update typing animation texts
+    typingTexts = translations[currentLang].typing;
+    currentTextIndex = 0;
+    currentCharIndex = 0;
+    isDeleting = false;
+    if (typingElement) {
+        typeText();
+    }
+    
+    // Save language preference
+    localStorage.setItem('language', currentLang);
+}
+
+// Language switcher event listeners
+document.addEventListener('DOMContentLoaded', () => {
+    typingElement = document.getElementById('typing-text');
+    
+    const langButtons = document.querySelectorAll('.lang-btn');
+    langButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            currentLang = btn.getAttribute('data-lang');
+            updateLanguage();
+        });
+    });
+    
+    // Initial language update
+    updateLanguage();
+});
+
 // Typing Animation
-const typingTexts = [
-    'Mobile Application Developer',
-    'Flutter & iOS Specialist',
-    'UI/UX Enthusiast',
-    'Problem Solver'
-];
+let typingTexts = translations[currentLang].typing;
 
 let currentTextIndex = 0;
 let currentCharIndex = 0;
 let isDeleting = false;
-const typingElement = document.getElementById('typing-text');
+let typingElement = null;
 
 function typeText() {
     const currentText = typingTexts[currentTextIndex];
@@ -39,9 +197,13 @@ function typeText() {
     setTimeout(typeText, speed);
 }
 
-// Start typing animation when page loads
+// Start typing animation when page loads (will be restarted by updateLanguage)
 window.addEventListener('load', () => {
-    setTimeout(typeText, 1000);
+    setTimeout(() => {
+        if (typingElement) {
+            typeText();
+        }
+    }, 1000);
 });
 
 // Navbar scroll effect

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,10 +18,14 @@
                 <span class="logo-text">ND</span>
             </div>
             <ul class="nav-menu" id="nav-menu">
-                <li><a href="#home" class="nav-link">Ana Sayfa</a></li>
-                <li><a href="#projects" class="nav-link">Projeler</a></li>
-                <li><a href="#contact" class="nav-link">İletişim</a></li>
+                <li><a href="#home" class="nav-link" data-i18n="nav.home">Home</a></li>
+                <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Projects</a></li>
+                <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
             </ul>
+            <div class="language-switcher">
+                <button class="lang-btn active" data-lang="en" id="lang-en">EN</button>
+                <button class="lang-btn" data-lang="tr" id="lang-tr">TR</button>
+            </div>
             <div class="hamburger" id="hamburger">
                 <span></span>
                 <span></span>
@@ -40,20 +44,19 @@
         <div class="hero-content">
             <div class="hero-text">
                 <h1 class="hero-title">
-                    <span class="greeting">Merhaba, Ben</span>
+                    <span class="greeting" data-i18n="hero.greeting">Hello, I'm</span>
                     <span class="name">Nihatcan Dalyanlar</span>
                 </h1>
                 <p class="hero-subtitle">
                     <span class="typing-text" id="typing-text"></span>
                     <span class="cursor">|</span>
                 </p>
-                <p class="hero-description">
-                    Mobil uygulama geliştirici ve Flutter uzmanı. Kullanıcı deneyimini ön planda tutan, 
-                    modern ve performanslı mobil uygulamalar geliştiriyorum.
+                <p class="hero-description" data-i18n="hero.description">
+                    Mobile application developer and Flutter specialist. I develop modern and high-performance mobile applications with a focus on user experience.
                 </p>
                 <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">Projelerim</a>
-                    <a href="#contact" class="btn btn-secondary">İletişim</a>
+                    <a href="#projects" class="btn btn-primary" data-i18n="hero.projects">My Projects</a>
+                    <a href="#contact" class="btn btn-secondary" data-i18n="hero.contact">Contact</a>
                 </div>
             </div>
             <div class="hero-image">
@@ -80,8 +83,8 @@
     <!-- Projects Section -->
     <section id="projects" class="projects">
         <div class="container">
-            <h2 class="section-title">Projelerim</h2>
-            <p class="section-subtitle">App Store'da yayınlanmış mobil uygulamalarım</p>
+            <h2 class="section-title" data-i18n="projects.title">My Projects</h2>
+            <p class="section-subtitle" data-i18n="projects.subtitle">Published mobile applications on the App Store</p>
             <div class="projects-list">
                 <div class="project-card">
                     <div class="project-header">
@@ -90,10 +93,10 @@
                             <div class="icon-placeholder">📱</div>
                         </div>
                         <div class="project-info">
-                            <h3 class="project-title">Ants and Bugs – Smash</h3>
-                            <p class="project-description">
-                                Kekinizi korumak için böcekleri ezen eğlenceli bir casual oyun. 
-                                Flutter Flame Game Engine ile geliştirildi.
+                            <h3 class="project-title">Ants and Bugs</h3>
+                            <p class="project-description" data-i18n="projects.ants.description">
+                                A fun casual game where you smash bugs to protect your cake. 
+                                Built with Flutter Flame Game Engine.
                             </p>
                             <div class="project-tech">
                                 <span class="tech-tag">Flutter</span>
@@ -110,8 +113,8 @@
                         <img src="https://is2-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/86/49/96/8649962e-420e-fd8c-fccd-7bba14ea3fa7/Apple_iPhone_14_Plus_Screenshot_4.png/0x0ss.png" alt="Ants and Bugs Screenshot 4" class="screenshot" loading="lazy">
                         <img src="https://is2-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/17/9b/7c/179b7c99-a2eb-824f-0a51-c2fbbc81b346/Apple_iPhone_14_Plus_Screenshot_5.png/0x0ss.png" alt="Ants and Bugs Screenshot 5" class="screenshot" loading="lazy">
                     </div>
-                    <a href="https://apps.apple.com/us/app/ants-and-bugs/id1624774553" target="_blank" class="project-link">
-                        App Store'da Görüntüle →
+                    <a href="https://apps.apple.com/us/app/ants-and-bugs/id1624774553" target="_blank" class="project-link" data-i18n="projects.viewAppStore">
+                        View on App Store →
                     </a>
                 </div>
                 <div class="project-card">
@@ -122,8 +125,8 @@
                         </div>
                         <div class="project-info">
                             <h3 class="project-title">Follow Scope</h3>
-                            <p class="project-description">
-                                Instagram hesabınızı derinlemesine analiz edin. Takipçi istatistikleri, etkileşim verileri ve içerik performansı gibi detaylı bilgilere erişin.
+                            <p class="project-description" data-i18n="projects.followscope.description">
+                                Analyze your Instagram account in depth. Access detailed information such as follower statistics, engagement data, and content performance.
                             </p>
                             <div class="project-tech">
                                 <span class="tech-tag">Flutter</span>
@@ -138,8 +141,8 @@
                         <img src="https://is2-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b0/04/a6/b004a6bb-473d-1268-ec3a-054bd6b437f3/Apple_iPhone_14_Plus_Screenshot_3.png/0x0ss.png" alt="Follow Scope Screenshot 3" class="screenshot" loading="lazy">
                         <img src="https://is2-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/61/b8/5e/61b85ec4-47e3-6dbb-fdd8-ca118bedc389/Apple_iPhone_14_Plus_Screenshot_4.png/0x0ss.png" alt="Follow Scope Screenshot 4" class="screenshot" loading="lazy">
                     </div>
-                    <a href="https://apps.apple.com/us/app/follow-scope/id6755387946" target="_blank" class="project-link">
-                        App Store'da Görüntüle →
+                    <a href="https://apps.apple.com/us/app/follow-scope/id6755387946" target="_blank" class="project-link" data-i18n="projects.viewAppStore">
+                        View on App Store →
                     </a>
                 </div>
                 <div class="project-card">
@@ -150,8 +153,8 @@
                         </div>
                         <div class="project-info">
                             <h3 class="project-title">Block Puzzle: Classic Game</h3>
-                            <p class="project-description">
-                                Modern görsel tasarım ve akıcı animasyonlarla yeniden tasarlanmış klasik blok bulmaca deneyimi.
+                            <p class="project-description" data-i18n="projects.blockpuzzle.description">
+                                Classic block puzzle experience redesigned with modern visuals and fluid animations.
                             </p>
                             <div class="project-tech">
                                 <span class="tech-tag">Flutter</span>
@@ -166,8 +169,8 @@
                         <img src="https://is2-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/77/c3/86/77c38628-589f-f618-d7d0-e0f428f18752/Apple_iPhone_14_Plus_Screenshot_3.png/0x0ss.png" alt="Block Puzzle Screenshot 3" class="screenshot" loading="lazy">
                         <img src="https://is2-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b2/fe/bc/b2febcd5-d44d-20cd-7ebb-a7d7bb930924/Apple_iPhone_14_Plus_Screenshot_4.png/0x0ss.png" alt="Block Puzzle Screenshot 4" class="screenshot" loading="lazy">
                     </div>
-                    <a href="https://apps.apple.com/us/app/block-puzzle-classic-game/id6753362719" target="_blank" class="project-link">
-                        App Store'da Görüntüle →
+                    <a href="https://apps.apple.com/us/app/block-puzzle-classic-game/id6753362719" target="_blank" class="project-link" data-i18n="projects.viewAppStore">
+                        View on App Store →
                     </a>
                 </div>
                 <div class="project-card">
@@ -178,8 +181,8 @@
                         </div>
                         <div class="project-info">
                             <h3 class="project-title">Seçim Simülasyonu</h3>
-                            <p class="project-description">
-                                Kullanıcıların seçim dinamiklerini deneyimlediği interaktif simülasyon uygulaması.
+                            <p class="project-description" data-i18n="projects.election.description">
+                                Interactive simulation app where users experience election dynamics.
                             </p>
                             <div class="project-tech">
                                 <span class="tech-tag">Flutter</span>
@@ -193,8 +196,8 @@
                         <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/52/0e/00/520e001a-95f9-72d9-dd8d-e0982fbd6026/4f133bf2-c45e-4cda-87e1-ac6b767921ed_iphone89.png/392x696bb.png" alt="Seçim Simülasyonu Screenshot 2" class="screenshot" loading="lazy">
                         <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource126/v4/b7/b2/77/b7b27720-f6f3-4c42-cdbb-01cc379fad86/a362ed24-78bf-47fd-926d-a67e16b7a7d6_Simulator_Screen_Shot_-_iPhone_8_Plus_-_2022-01-19_at_17.50.08.png/392x696bb.png" alt="Seçim Simülasyonu Screenshot 3" class="screenshot" loading="lazy">
                     </div>
-                    <a href="https://apps.apple.com/app/id1600757676" target="_blank" class="project-link">
-                        App Store'da Görüntüle →
+                    <a href="https://apps.apple.com/app/id1600757676" target="_blank" class="project-link" data-i18n="projects.viewAppStore">
+                        View on App Store →
                     </a>
                 </div>
                 <div class="project-card">
@@ -205,8 +208,8 @@
                         </div>
                         <div class="project-info">
                             <h3 class="project-title">Apple Pie Game</h3>
-                            <p class="project-description">
-                                Zamanlama, pişirme ve eğlenceli animasyon efektleri içeren rahatlatıcı bir casual oyun.
+                            <p class="project-description" data-i18n="projects.applepie.description">
+                                A relaxing casual game about timing, baking, and fun animation effects.
                             </p>
                             <div class="project-tech">
                                 <span class="tech-tag">Flutter</span>
@@ -220,8 +223,8 @@
                         <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/80/e9/b6/80e9b694-330b-3400-a0ab-ad8c2509736d/3548b400-9a98-470b-bc38-99fa123e45ff_2_2208.png/392x696bb.png" alt="Apple Pie Game Screenshot 2" class="screenshot" loading="lazy">
                         <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource126/v4/14/8b/cf/148bcf65-a672-c8c4-b019-1b4fa43b6a80/cda14a6a-69b0-4006-9caf-0fbc59b50c8f_3_2208.png/392x696bb.png" alt="Apple Pie Game Screenshot 3" class="screenshot" loading="lazy">
                     </div>
-                    <a href="https://apps.apple.com/app/id1591395729" target="_blank" class="project-link">
-                        App Store'da Görüntüle →
+                    <a href="https://apps.apple.com/app/id1591395729" target="_blank" class="project-link" data-i18n="projects.viewAppStore">
+                        View on App Store →
                     </a>
                 </div>
             </div>
@@ -231,8 +234,8 @@
     <!-- Contact Section -->
     <section id="contact" class="contact">
         <div class="container">
-            <h2 class="section-title">İletişim</h2>
-            <p class="contact-subtitle">Projeleriniz için benimle iletişime geçin</p>
+            <h2 class="section-title" data-i18n="contact.title">Contact</h2>
+            <p class="contact-subtitle" data-i18n="contact.subtitle">Get in touch with me for your projects</p>
             <div class="contact-grid">
                 <a href="mailto:ndalyanlar@gmail.com" class="contact-card">
                     <div class="contact-icon">📧</div>
@@ -261,7 +264,7 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2025 Nihatcan Dalyanlar — Tüm hakları saklıdır.</p>
+            <p>&copy; 2025 Nihatcan Dalyanlar — <span data-i18n="footer.rights">All rights reserved</span>.</p>
         </div>
     </footer>
 
