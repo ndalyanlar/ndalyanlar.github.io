@@ -49,6 +49,7 @@ ul { list-style: none; padding: 0; }
 .hero { height: 128vh; height: 128svh; }
 h1 { position: relative; z-index: 0; padding: calc(env(safe-area-inset-top) + clamp(80px, 10svh, 98px)) var(--pad) 0; font: 900 14vw/.8 var(--wide); color: #1d1206; text-transform: uppercase; }
 h1 .line { display: flex; justify-content: space-between; white-space: nowrap; height: .86em; align-items: center; }
+h1 .line span { flex: none; }
 h1 .line + .line { margin-top: .03em; }
 /* An invisible shadow widens the repainted area: without it the dot of İ leaves traces as letters change width */
 h1 .line span, .name .w, .map a { text-shadow: 0 -6px 0 transparent, 0 6px 0 transparent; }
@@ -146,7 +147,6 @@ body:has(dialog[open]) { overflow: hidden; }
   h1 { padding-top: calc(env(safe-area-inset-top) + 76px); }
   .intro { top: auto; left: 0; right: 0; width: auto; padding: 0 var(--pad); position: absolute; top: calc(100svh - 196px); font-size: 18px; color: #fff; text-align: center; }
   .intro p { text-wrap: balance; text-shadow: 0 1px 14px #0b5c78, 0 0 3px #0b5c78; }
-  .go { background: #ffc629; color: #1d1206; }
   .stop { height: auto; margin-bottom: 46svh; }
   .stop:last-of-type { margin-bottom: 0; }
   .front { position: relative; height: auto; display: block; padding: 51svh 0 0; }
@@ -168,7 +168,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .front { padding-top: 96svh; }
   .intro { right: auto; width: 300px; padding-right: 0; top: calc(100svh - 138px); font-size: 16px; line-height: 1.35; color: #1d1206; text-align: left; }
   .intro p { text-shadow: none; }
-  .go { margin-top: 8px; background: #1d1206; color: #ffc629; }
+  .go { margin-top: 8px; }
 }
 
 /* Until the 3D scene is live (or if it can't run) every chapter carries its own colour */
@@ -176,7 +176,6 @@ html:not(.live) .hero, html:not(.live) .stop { background: var(--sky); margin-bo
 html:not(.live) .deep { margin-top: 0; border-radius: 0; }
 html:not(.live) .intro { color: #1d1206; }
 html:not(.live) .intro p { text-shadow: none; }
-html:not(.live) .go { background: #1d1206; color: #ffc629; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

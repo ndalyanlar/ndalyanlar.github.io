@@ -7,6 +7,13 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const ease = t => 1 - Math.pow(1 - clamp(t, 0, 1), 4);
 
+// Safari can run this before the stylesheet has arrived; measuring letters then gives nonsense
+const styled = () => getComputedStyle(root).getPropertyValue('--wide') !== '';
+if (!styled()) await new Promise(done => {
+  $('link[rel=stylesheet]').addEventListener('load', done); addEventListener('load', done);
+  if (styled() || document.readyState === 'complete') done();
+});
+
 const stops = $$('.stop');
 const deep = $('.deep');
 let world = null;
@@ -45,7 +52,7 @@ function posters() { if (world) stops.forEach((s, i) => world.setPosters(i, shot
    Anybody has a width axis (50–150), so any name can be drawn to fill the line exactly. */
 const ruler = document.createElement('span');
 ruler.style.cssText = 'position:fixed;visibility:hidden;white-space:pre;font:900 100px/1 var(--wide);letter-spacing:.005em;top:0;left:0';
-const STEPS = [50, 75, 100, 125, 150];
+const STEPS = [50, 62, 75, 85, 100, 125, 150];
 const cache = new Map();
 // Condensed letters get a lighter weight so they don't run into each other
 const heft = w => Math.round(lerp(740, 900, clamp((w - 50) / 35, 0, 1)));
@@ -63,14 +70,19 @@ function solve(w, room, max) {
   const need = room * 100 / max;
   if (need <= w[0]) return { wdth: 50, size: room * 100 / w[0] };
   for (let i = 1; i < w.length; i++) if (need <= w[i]) return { wdth: lerp(STEPS[i - 1], STEPS[i], (need - w[i - 1]) / (w[i] - w[i - 1])), size: max };
-  return { wdth: 150, size: Math.min(max * 1.2, room * 100 / w[4]) };
+  return { wdth: 150, size: Math.min(max * 1.2, room * 100 / w.at(-1)) };
+}
+// Width at any setting, read off the measured steps
+function widthAt(w, wdth) {
+  let i = 1; while (i < STEPS.length - 1 && wdth > STEPS[i]) i++;
+  return lerp(w[i - 1], w[i], (wdth - STEPS[i - 1]) / (STEPS[i] - STEPS[i - 1]));
 }
 
 const h1 = $('h1');
 const lines = $$('.line', h1).map(el => {
   const text = el.textContent; el.textContent = '';
-  const letters = [...text].map(ch => { const s = document.createElement('span'); s.textContent = ch; el.append(s); return { s, w: 0, x: 0 }; });
-  return { el, text, letters, wdth: 100 };
+  const letters = [...text].map(ch => { const s = document.createElement('span'); s.textContent = ch; el.append(s); return { s, ch: ch.toLocaleUpperCase('tr'), w: 0 }; });
+  return { el, letters, wdth: 100, size: 100, room: 0 };
 });
 const names = stops.map(s => ({ el: $('.name', s), info: $('.info', s), words: $$('.w', s), fits: [], shown: -1 }));
 const mail = $('.mail');
@@ -82,8 +94,16 @@ function layout() {
   const tall = narrow && vh >= vw;
   document.body.append(ruler);
   const room = h1.clientWidth - parseFloat(getComputedStyle(h1).paddingLeft) * 2;
-  const top = tall ? Math.min(vh * 0.15, room * 0.3) : Math.min(vh * 0.255, room * 0.235);
-  for (const l of lines) { const f = solve(widths(l.text.toLocaleUpperCase('tr')), room, top); l.wdth = f.wdth; l.el.style.fontSize = f.size + 'px'; l.letters.forEach(c => { c.w = 0; }); }
+  const top = tall ? Math.min(vh * 0.15, room * 0.25) : Math.min(vh * 0.255, room * 0.235);
+  for (const l of lines) {
+    // letters are separate boxes, so they are measured one by one, plus a sliver of air between them
+    for (const c of l.letters) c.at = widths(c.ch);
+    l.room = room - top * 0.02 * (l.letters.length - 1);
+    Object.assign(l, solve(STEPS.map((_, i) => l.letters.reduce((sum, c) => sum + c.at[i], 0)), l.room, top));
+    l.el.style.fontSize = l.size + 'px';
+    for (const c of l.letters) { c.w = 0; c.v = ''; }
+  }
+  drawHero(0);
   for (const n of names) {
     const all = n.words.length > 1 && tall ? n.words.map(w => [w]) : [n.words];
     const max = tall ? Math.min(vh * 0.16, room * 0.36) / Math.sqrt(all.length) : vh * 0.265;
@@ -168,29 +188,36 @@ function drawNames(force) {
 
 // Hero letters swell near the pointer, or under a slow wave when there is none
 const mouse = { x: -1, on: 0 };
-let born = 0;
-function drawHero(now, dt) {
-  if (scrollY > vh * 1.1) return;
-  born ||= now;
-  const age = (now - born) / 1000;
-  const wave = ((now / 5200) % 1.5 - 0.25) * vw;
+let age = 0; // seconds shown so far; a stall while the planet loads doesn't skip the opening
+function drawHero(dt) {
+  if (dt && scrollY > vh * 1.1) return;
+  age += dt;
+  const wave = ((age / 5.2) % 1.5 - 0.25) * vw;
   mouse.on = lerp(mouse.on, mouse.x >= 0 ? 1 : 0, 1 - Math.exp(-dt * 4));
   for (const [row, l] of lines.entries()) {
     const n = l.letters.length, step = vw / n, focus = lerp(row ? vw - wave : wave, mouse.x < 0 ? wave : mouse.x, mouse.on);
     const g = l.letters.map((_, i) => Math.exp(-((((i + 0.5) * step - focus) / (step * 1.5)) ** 2)));
-    const mean = g.reduce((a, b) => a + b, 0) / n, amp = still ? 0 : Math.min(lerp(26, 62, mouse.on), Math.max(0, l.wdth - 54) / (mean + 0.01)) * ease(age - 1.1);
+    const mean = g.reduce((a, b) => a + b, 0) / n, amp = still ? 0 : Math.min(lerp(26, 62, mouse.on), Math.max(0, l.wdth - Math.min(58, l.wdth)) / (mean + 0.01)) * ease(age - 1.1);
     l.letters.forEach((c, i) => {
       const open = still ? 1 : ease((age - 0.05 * i - row * 0.12) / 1.2);
       const want = clamp(lerp(50, l.wdth, open) + amp * (g[i] - mean), 50, 150);
       c.w = c.w && age > 1.6 ? lerp(c.w, want, 1 - Math.exp(-dt * 9)) : want;
-      const v = c.w.toFixed(1); if (v !== c.v) { c.v = v; draw(c.s, c.w); }
     });
+    // never wider than the line, so no letter can land on its neighbour
+    let show = l.letters.map(c => c.w);
+    for (let k = 0; k < 4; k++) {
+      const total = show.reduce((sum, w, i) => sum + widthAt(l.letters[i].at, w), 0) * l.size / 100;
+      if (total <= l.room + 0.1) break;
+      const free = show.reduce((sum, w, i) => w > 50 ? sum + (widthAt(l.letters[i].at, w) - widthAt(l.letters[i].at, 50)) / (w - 50) : sum, 0) * l.size / 100;
+      show = show.map(w => Math.max(50, w - (total - l.room) / (free || 1)));
+    }
+    l.letters.forEach((c, i) => { const v = show[i].toFixed(1); if (v !== c.v) { c.v = v; draw(c.s, show[i]); } });
   }
 }
 let before = 0;
 function tick(now) {
   const dt = clamp((now - before) / 1000, 0.001, 0.05); before = now;
-  drawHero(now, dt); drawNames();
+  drawHero(dt); drawNames();
   requestAnimationFrame(tick);
 }
 
@@ -282,5 +309,7 @@ if (still) $('.tunnel').pauseAnimations?.();
 
 setLang(lang);
 requestAnimationFrame(tick);
-document.fonts.load('900 100px Anybody', 'Aİ').then(() => { cache.clear(); layout(); });
+const remeasure = () => { cache.clear(); layout(); };
+document.fonts.load('900 100px Anybody', 'Aİ').then(remeasure, () => {});
+document.fonts.addEventListener('loadingdone', remeasure);
 launch();
