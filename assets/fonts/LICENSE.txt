@@ -1,0 +1,7 @@
+Anybody: Copyright 2020 The Anybody Project Authors (https://github.com/Etcetera-Type-Co/Anybody)
+Schibsted Grotesk: see https://github.com/schibsted/schibsted-grotesk
+
+Both are licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
+
+Changed in anybody-latin-ext.woff2: the dot used in letters such as İ lost its right half at
+widths above 100. Its outline is repaired for the whole width range.

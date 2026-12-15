@@ -1,274 +1,209 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Nihatcan Dalyanlar - Mobile Application Developer | Flutter & iOS Specialist">
-    <title>Nihatcan Dalyanlar | Mobile Developer</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nihatcan Dalyanlar, mobile app developer</title>
+  <meta name="description" content="Nihatcan Dalyanlar builds iPhone and Android apps with Flutter in İzmir. Walk around a small planet to meet all seven: Ants &amp; Bugs, Hexa Bloom, Seçim Türkiye, Randevu+, Follow Scope and more.">
+  <meta name="theme-color" content="#ffc629">
+  <link rel="canonical" href="https://ndalyanlar.github.io/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ndalyanlar.github.io/">
+  <meta property="og:title" content="Nihatcan Dalyanlar, mobile app developer">
+  <meta property="og:description" content="Seven apps on one small planet. Scroll to walk around it.">
+  <meta property="og:image" content="https://ndalyanlar.github.io/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/anybody-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="vendor/three-lite.min.js">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://ndalyanlar.github.io/#me", "name": "Nihatcan Dalyanlar", "jobTitle": "Mobile application developer", "url": "https://ndalyanlar.github.io/", "address": {"@type": "PostalAddress", "addressLocality": "İzmir", "addressCountry": "TR"}, "sameAs": ["https://github.com/ndalyanlar", "https://www.linkedin.com/in/ndalyanlar/", "https://twitter.com/ndalyanlar", "https://apps.apple.com/us/developer/nihatcan-dalyanlar/id1843719930", "https://play.google.com/store/apps/dev?id=6274098783372977341"]}, {"@type": "GameApplication", "name": "Ants & Bugs", "operatingSystem": "iOS", "url": "https://apps.apple.com/app/id1624774553", "author": {"@id": "https://ndalyanlar.github.io/#me"}, "description": "Ants, flies, beetles and spiders are marching on your cake. Tap to squash them, chain combos and save the last slice. The ladybug is a friend, so leave her alone."}, {"@type": "GameApplication", "name": "Hexa Bloom", "operatingSystem": "iOS", "url": "https://apps.apple.com/app/id6753362719", "author": {"@id": "https://ndalyanlar.github.io/#me"}, "description": "Plant a tile, match three numbers and watch your hexagon garden bloom. A smart move starts a chain reaction. A careless one lets the weeds take over."}, {"@type": "MobileApplication", "name": "Seçim Türkiye", "operatingSystem": "iOS, Android", "url": "https://apps.apple.com/app/id6755725334", "author": {"@id": "https://ndalyanlar.github.io/#me"}, "description": "An election simulation across all 81 provinces of Türkiye. Vote once a day, then open the map and see who leads where."}, {"@type": "MobileApplication", "name": "Randevu+", "operatingSystem": "iOS, Android", "url": "https://apps.apple.com/app/id6759671495", "author": {"@id": "https://ndalyanlar.github.io/#me"}, "description": "Find the hairdressers, barbers and beauty salons near you, pick a service and a time, and book in seconds. No phone calls, no waiting in line."}, {"@type": "BusinessApplication", "name": "Randevu+ for Business", "operatingSystem": "iOS, Android", "url": "https://apps.apple.com/app/id6759731141", "author": {"@id": "https://ndalyanlar.github.io/#me"}, "description": "The other side of Randevu+. Salon owners run their appointments, staff, services and branches from one app while customers book on their own."}, {"@type": "MobileApplication", "name": "Follow Scope", "operatingSystem": "iOS", "url": "https://apps.apple.com/app/id6755387946", "author": {"@id": "https://ndalyanlar.github.io/#me"}, "description": "Open the data file you download from Instagram and see your account clearly: followers, likes, comments, searches. It never asks for your password and nothing leaves your phone."}, {"@type": "GameApplication", "name": "Apple Pie", "operatingSystem": "Android", "url": "https://play.google.com/store/apps/details?id=com.redclick.apple_pie", "author": {"@id": "https://ndalyanlar.github.io/#me"}, "description": "Four pictures, one hidden word. Spin the wheel for a category, look closely at the pictures and fill in the missing letters."}]}</script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <span class="logo-text">ND</span>
-            </div>
-            <ul class="nav-menu" id="nav-menu">
-                <li><a href="#home" class="nav-link" data-i18n="nav.home">Home</a></li>
-                <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Projects</a></li>
-                <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
-            </ul>
-            <div class="language-switcher">
-                <button class="lang-btn active" data-lang="en" id="lang-en">EN</button>
-                <button class="lang-btn" data-lang="tr" id="lang-tr">TR</button>
-            </div>
-            <div class="hamburger" id="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </nav>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 12.7c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.600 2.800-.4 7 1.200 9.300.8 1.100 1.700 2.400 2.900 2.300 1.200 0 1.600-.7 3-.7s1.800.7 3 .7c1.300 0 2.100-1.100 2.800-2.300.9-1.300 1.300-2.500 1.300-2.600-.1 0-2.500-1-2.500-3.600zM14.300 5.800c.6-.8 1.100-1.900.9-3-.9 0-2.100.6-2.700 1.400-.6.7-1.100 1.800-1 2.900 1.100.1 2.100-.5 2.800-1.300z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M4.300 2.700 13.100 12l-8.800 9.300c-.4-.2-.6-.6-.6-1.100V3.800c0-.5.2-.9.6-1.100zm10 10.600 2.300 2.400-9.500 5.500 7.200-7.900zm0-2.600L7.100 2.800l9.500 5.500-2.300 2.400zm1.200 1.300 2.400-2.600 2.600 1.500c.9.500.9 1.700 0 2.200l-2.600 1.500-2.400-2.600z"/></symbol>
+    <symbol id="i-web" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.500 5 12.500 0 18-5-5.500-5-12.500 0-18z"/></g></symbol>
+    <symbol id="i-tap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 12V6a1.700 1.700 0 0 1 3.400 0v5l5 1.200c1.200.3 1.900 1.300 1.700 2.500l-.8 4.300c-.2 1.200-1.200 2-2.400 2h-4c-.9 0-1.700-.4-2.200-1.200L6 14.600c-.6-1 .6-2.200 1.600-1.600L9 14M5 7.500A6 6 0 0 1 10.700 2M16.400 7.500A6 6 0 0 0 14.500 3.500"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.600" stroke-linecap="round" d="m5 5 14 14M19 5 5 19"/></symbol>
+  </svg>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-background">
-            <div class="gradient-orb orb-1"></div>
-            <div class="gradient-orb orb-2"></div>
-            <div class="gradient-orb orb-3"></div>
-        </div>
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1 class="hero-title">
-                    <span class="greeting" data-i18n="hero.greeting">Hello, I'm</span>
-                    <span class="name">Nihatcan Dalyanlar</span>
-                </h1>
-                <p class="hero-subtitle">
-                    <span class="typing-text" id="typing-text"></span>
-                    <span class="cursor">|</span>
-                </p>
-                <p class="hero-description" data-i18n="hero.description">
-                    Mobile application developer and Flutter specialist. I develop modern and high-performance mobile applications with a focus on user experience.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary" data-i18n="hero.projects">My Projects</a>
-                    <a href="#contact" class="btn btn-secondary" data-i18n="hero.contact">Contact</a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <div class="floating-card">
-                    <div class="card-content">
-                        <div class="code-icon">💻</div>
-                        <div class="card-text">Flutter Developer</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="scroll-indicator">
-            <div class="mouse">
-                <div class="wheel"></div>
-            </div>
-            <div class="arrow">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
+  <a class="skip" href="#contact" data-tr="İletişime geç">Skip to contact</a>
+  <canvas id="world" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <a class="brand" href="#top" lang="tr">Nihatcan Dalyanlar</a>
+    <div class="lang" role="group" aria-label="Language" data-tr-label="Dil">
+      <button type="button" data-lang="tr" lang="tr" aria-label="Türkçe">TR</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+    </div>
+    <button type="button" class="mapbtn" aria-haspopup="dialog"><svg viewBox="0 0 32 32" aria-hidden="true"><circle class="globe" cx="16" cy="16" r="5.600"/><g class="dots"><circle cx="16.00" cy="5.00" r="2.1"/><circle cx="24.60" cy="9.14" r="2.1"/><circle cx="26.72" cy="18.45" r="2.1"/><circle cx="20.77" cy="25.91" r="2.1"/><circle cx="11.23" cy="25.91" r="2.1"/><circle cx="5.28" cy="18.45" r="2.1"/><circle cx="7.40" cy="9.14" r="2.1"/></g></svg><span data-tr="Harita">Map</span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <h1 lang="tr" aria-label="Nihatcan Dalyanlar"><span class="line" aria-hidden="true">Nihatcan</span><span class="line" aria-hidden="true">Dalyanlar</span></h1>
+      <div class="intro">
+        <p data-tr="İzmir’de Flutter ile iPhone ve Android uygulamaları geliştiriyorum. Yedisi bu gezegende yaşıyor.">I build iPhone and Android apps with Flutter in İzmir. Seven of them live on this planet.</p>
+        <a class="go" href="#ants-and-bugs" data-tr="Kaydır, etrafında dolaş">Scroll to walk around it</a>
+      </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title" data-i18n="projects.title">My Projects</h2>
-            <p class="section-subtitle" data-i18n="projects.subtitle">Published mobile applications on the App Store</p>
-            <div class="projects-list">
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">
-                            <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6f/95/02/6f9502c5-7bf3-a50c-c179-9df2660e8ed4/AppIcon-1x_U007emarketing-0-11-0-85-220-0.png/512x512bb.jpg" alt="Ants and Bugs Icon" class="app-icon" data-app-id="1624774553" loading="lazy">
-                            <div class="icon-placeholder">📱</div>
-                        </div>
-                        <div class="project-info">
-                            <h3 class="project-title">Ants and Bugs</h3>
-                            <p class="project-description" data-i18n="projects.ants.description">
-                                A fun casual game where you smash bugs to protect your cake. 
-                                Built with Flutter Flame Game Engine.
-                            </p>
-                            <div class="project-tech">
-                                <span class="tech-tag">Flutter</span>
-                                <span class="tech-tag">Flame</span>
-                                <span class="tech-tag">iOS</span>
-                                <span class="tech-tag">Android</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-screenshots">
-                        <img src="https://is2-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/7e/76/75/7e767506-405a-5582-e057-ba494b5787d3/Apple_iPhone_14_Plus_Screenshot_1.png/0x0ss.png" alt="Ants and Bugs Screenshot 1" class="screenshot" loading="lazy">
-                        <img src="https://is2-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c3/b8/7a/c3b87a23-b3dd-f96e-70d6-2cc8392ff828/Apple_iPhone_14_Plus_Screenshot_2.png/0x0ss.png" alt="Ants and Bugs Screenshot 2" class="screenshot" loading="lazy">
-                        <img src="https://is2-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/75/4d/00/754d00d9-d16d-b94c-1da9-49a16d89abf9/Apple_iPhone_14_Plus_Screenshot_3.png/0x0ss.png" alt="Ants and Bugs Screenshot 3" class="screenshot" loading="lazy">
-                        <img src="https://is2-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/86/49/96/8649962e-420e-fd8c-fccd-7bba14ea3fa7/Apple_iPhone_14_Plus_Screenshot_4.png/0x0ss.png" alt="Ants and Bugs Screenshot 4" class="screenshot" loading="lazy">
-                        <img src="https://is2-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/17/9b/7c/179b7c99-a2eb-824f-0a51-c2fbbc81b346/Apple_iPhone_14_Plus_Screenshot_5.png/0x0ss.png" alt="Ants and Bugs Screenshot 5" class="screenshot" loading="lazy">
-                    </div>
-                    <a href="https://apps.apple.com/us/app/ants-and-bugs/id1624774553" target="_blank" class="project-link" data-i18n="projects.viewAppStore">
-                        View on App Store →
-                    </a>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">
-                            <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5c/52/41/5c5241fd-23f1-20f0-e91d-158b07b1ce15/AppIcon-1x_U007emarketing-0-11-0-85-220-0.png/512x512bb.jpg" alt="Follow Scope Icon" class="app-icon" data-app-id="6755387946" loading="lazy">
-                            <div class="icon-placeholder">📱</div>
-                        </div>
-                        <div class="project-info">
-                            <h3 class="project-title">Follow Scope</h3>
-                            <p class="project-description" data-i18n="projects.followscope.description">
-                                Analyze your Instagram account in depth. Access detailed information such as follower statistics, engagement data, and content performance.
-                            </p>
-                            <div class="project-tech">
-                                <span class="tech-tag">Flutter</span>
-                                <span class="tech-tag">Analytics</span>
-                                <span class="tech-tag">Instagram API</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-screenshots">
-                        <img src="https://is2-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/16/d3/0c/16d30c1c-8871-c416-4cb3-4b1d2d1befb4/Apple_iPhone_14_Plus_Screenshot_1.png/0x0ss.png" alt="Follow Scope Screenshot 1" class="screenshot" loading="lazy">
-                        <img src="https://is2-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/00/9d/ea/009dea95-63e2-c890-e5f7-e334f9b1b8fb/Apple_iPhone_14_Plus_Screenshot_2.png/0x0ss.png" alt="Follow Scope Screenshot 2" class="screenshot" loading="lazy">
-                        <img src="https://is2-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b0/04/a6/b004a6bb-473d-1268-ec3a-054bd6b437f3/Apple_iPhone_14_Plus_Screenshot_3.png/0x0ss.png" alt="Follow Scope Screenshot 3" class="screenshot" loading="lazy">
-                        <img src="https://is2-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/61/b8/5e/61b85ec4-47e3-6dbb-fdd8-ca118bedc389/Apple_iPhone_14_Plus_Screenshot_4.png/0x0ss.png" alt="Follow Scope Screenshot 4" class="screenshot" loading="lazy">
-                    </div>
-                    <a href="https://apps.apple.com/us/app/follow-scope/id6755387946" target="_blank" class="project-link" data-i18n="projects.viewAppStore">
-                        View on App Store →
-                    </a>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">
-                            <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/40/aa/e3/40aae343-ccf5-5e63-e812-28b6fa3d268b/AppIcon-1x_U007emarketing-0-11-0-85-220-0.png/512x512bb.jpg" alt="Block Puzzle Icon" class="app-icon" data-app-id="6753362719" loading="lazy">
-                            <div class="icon-placeholder">📱</div>
-                        </div>
-                        <div class="project-info">
-                            <h3 class="project-title">Block Puzzle: Classic Game</h3>
-                            <p class="project-description" data-i18n="projects.blockpuzzle.description">
-                                Classic block puzzle experience redesigned with modern visuals and fluid animations.
-                            </p>
-                            <div class="project-tech">
-                                <span class="tech-tag">Flutter</span>
-                                <span class="tech-tag">AdMob</span>
-                                <span class="tech-tag">Game Logic</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-screenshots">
-                        <img src="https://is2-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9c/73/cb/9c73cb5b-3a4a-efff-22eb-6ab843cadeed/Apple_iPhone_14_Plus_Screenshot_1.png/0x0ss.png" alt="Block Puzzle Screenshot 1" class="screenshot" loading="lazy">
-                        <img src="https://is2-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f9/cb/32/f9cb320c-a9d5-6a36-7257-16dbc45533e5/Apple_iPhone_14_Plus_Screenshot_2.png/0x0ss.png" alt="Block Puzzle Screenshot 2" class="screenshot" loading="lazy">
-                        <img src="https://is2-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/77/c3/86/77c38628-589f-f618-d7d0-e0f428f18752/Apple_iPhone_14_Plus_Screenshot_3.png/0x0ss.png" alt="Block Puzzle Screenshot 3" class="screenshot" loading="lazy">
-                        <img src="https://is2-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b2/fe/bc/b2febcd5-d44d-20cd-7ebb-a7d7bb930924/Apple_iPhone_14_Plus_Screenshot_4.png/0x0ss.png" alt="Block Puzzle Screenshot 4" class="screenshot" loading="lazy">
-                    </div>
-                    <a href="https://apps.apple.com/us/app/block-puzzle-classic-game/id6753362719" target="_blank" class="project-link" data-i18n="projects.viewAppStore">
-                        View on App Store →
-                    </a>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">
-                            <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/39/29/80/392980fb-8c1b-391c-dbdd-38ff1b81491b/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.jpg" alt="Seçim Simülasyonu Icon" class="app-icon" data-app-id="1600757676" loading="lazy">
-                            <div class="icon-placeholder">📱</div>
-                        </div>
-                        <div class="project-info">
-                            <h3 class="project-title">Seçim Simülasyonu</h3>
-                            <p class="project-description" data-i18n="projects.election.description">
-                                Interactive simulation app where users experience election dynamics.
-                            </p>
-                            <div class="project-tech">
-                                <span class="tech-tag">Flutter</span>
-                                <span class="tech-tag">Riverpod</span>
-                                <span class="tech-tag">UI/UX</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-screenshots">
-                        <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource126/v4/3a/2e/0f/3a2e0fd6-65bc-cbac-e189-56b542a78046/11d85cbb-b072-408c-9bec-c736b814e469_Simulator_Screen_Shot_-_iPhone_8_Plus_-_2022-01-19_at_17.49.24.png/392x696bb.png" alt="Seçim Simülasyonu Screenshot 1" class="screenshot" loading="lazy">
-                        <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/52/0e/00/520e001a-95f9-72d9-dd8d-e0982fbd6026/4f133bf2-c45e-4cda-87e1-ac6b767921ed_iphone89.png/392x696bb.png" alt="Seçim Simülasyonu Screenshot 2" class="screenshot" loading="lazy">
-                        <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource126/v4/b7/b2/77/b7b27720-f6f3-4c42-cdbb-01cc379fad86/a362ed24-78bf-47fd-926d-a67e16b7a7d6_Simulator_Screen_Shot_-_iPhone_8_Plus_-_2022-01-19_at_17.50.08.png/392x696bb.png" alt="Seçim Simülasyonu Screenshot 3" class="screenshot" loading="lazy">
-                    </div>
-                    <a href="https://apps.apple.com/app/id1600757676" target="_blank" class="project-link" data-i18n="projects.viewAppStore">
-                        View on App Store →
-                    </a>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">
-                            <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/c1/65/ac/c165ac10-e3a1-8874-e01e-17170d1f35ce/AppIcon-1x_U007emarketing-0-10-0-85-220.png/512x512bb.jpg" alt="Apple Pie Game Icon" class="app-icon" data-app-id="1591395729" loading="lazy">
-                            <div class="icon-placeholder">📱</div>
-                        </div>
-                        <div class="project-info">
-                            <h3 class="project-title">Apple Pie Game</h3>
-                            <p class="project-description" data-i18n="projects.applepie.description">
-                                A relaxing casual game about timing, baking, and fun animation effects.
-                            </p>
-                            <div class="project-tech">
-                                <span class="tech-tag">Flutter</span>
-                                <span class="tech-tag">Casual Game</span>
-                                <span class="tech-tag">Animation</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-screenshots">
-                        <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/1e/31/16/1e3116cf-ea9c-56b5-5b9c-d529a9bf6741/e448a93f-4c78-4913-bbe5-39f455d6f1b8_1_2208.png/392x696bb.png" alt="Apple Pie Game Screenshot 1" class="screenshot" loading="lazy">
-                        <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/80/e9/b6/80e9b694-330b-3400-a0ab-ad8c2509736d/3548b400-9a98-470b-bc38-99fa123e45ff_2_2208.png/392x696bb.png" alt="Apple Pie Game Screenshot 2" class="screenshot" loading="lazy">
-                        <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource126/v4/14/8b/cf/148bcf65-a672-c8c4-b019-1b4fa43b6a80/cda14a6a-69b0-4006-9caf-0fbc59b50c8f_3_2208.png/392x696bb.png" alt="Apple Pie Game Screenshot 3" class="screenshot" loading="lazy">
-                    </div>
-                    <a href="https://apps.apple.com/app/id1591395729" target="_blank" class="project-link" data-i18n="projects.viewAppStore">
-                        View on App Store →
-                    </a>
-                </div>
-            </div>
+    <section class="stop" id="ants-and-bugs" data-k="ants">
+      <div class="back"><h2 class="name"><span class="w" lang="en">Ants</span> <span class="w" lang="en">&amp; Bugs</span></h2></div>
+      <div class="front"><div class="info">
+        <div class="who"><img src="assets/apps/ants/icon.webp" width="64" height="64" loading="lazy" alt=""><div><p class="sub" data-tr="Piknik Savunması">Picnic Defense</p><p class="kind" data-tr="iPhone ve iPad için arcade oyunu, Flutter ve Flame ile yapıldı">Arcade game for iPhone and iPad, made with Flutter and Flame</p></div></div>
+        <p class="pitch" data-tr="Karıncalar, sinekler, kınkanatlılar ve örümcekler pastana yürüyor. Dokun, ez, kombo yap, son dilimi kurtar. Uğur böceği dostun, ona dokunma.">Ants, flies, beetles and spiders are marching on your cake. Tap to squash them, chain combos and save the last slice. The ladybug is a friend, so leave her alone.</p>
+        <ul class="facts"><li data-tr="Her biri farklı davranan altı böcek">Six kinds of bugs, each with its own behaviour</li><li data-tr="Her beş dalgada bir Kraliçe Karınca savaşı">A Queen Ant boss fight every five waves</li><li data-tr="İnternetsiz oynanır, uygulama içi satın alma yok">Plays offline, no in-app purchases</li></ul>
+        <div class="btns"><a class="btn" href="https://apps.apple.com/app/id1624774553" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-apple"/></svg><span>App Store</span></a></div>
+        <div class="shots" role="group" aria-label="Screenshots" data-tr-label="Ekran görüntüleri">
+            <button type="button" class="shot" data-n="1" aria-label="Ants &amp; Bugs, screenshot 1" data-tr-label="Ants &amp; Bugs, ekran görüntüsü 1"><img src="assets/apps/ants/1.webp" data-loc width="664" height="1440" loading="lazy" decoding="async" alt=""></button>
+            <button type="button" class="shot" data-n="2" aria-label="Ants &amp; Bugs, screenshot 2" data-tr-label="Ants &amp; Bugs, ekran görüntüsü 2"><img src="assets/apps/ants/2.webp" data-loc width="664" height="1440" loading="lazy" decoding="async" alt=""></button>
+            <button type="button" class="shot" data-n="3" aria-label="Ants &amp; Bugs, screenshot 3" data-tr-label="Ants &amp; Bugs, ekran görüntüsü 3"><img src="assets/apps/ants/3.webp" data-loc width="664" height="1440" loading="lazy" decoding="async" alt=""></button>
+            <button type="button" class="shot" data-n="4" aria-label="Ants &amp; Bugs, screenshot 4" data-tr-label="Ants &amp; Bugs, ekran görüntüsü 4"><img src="assets/apps/ants/4.webp" data-loc width="664" height="1440" loading="lazy" decoding="async" alt=""></button>
+            <button type="button" class="shot" data-n="5" aria-label="Ants &amp; Bugs, screenshot 5" data-tr-label="Ants &amp; Bugs, ekran görüntüsü 5"><img src="assets/apps/ants/5.webp" data-loc width="664" height="1440" loading="lazy" decoding="async" alt=""></button>
         </div>
+        <p class="hint"><svg aria-hidden="true"><use href="#i-tap"/></svg><span data-tr="Karıncalara dokun">Tap the ants</span><output></output></p>
+      </div></div>
+    </section>
+    <section class="stop right" id="hexa-bloom" data-k="hexa">
+      <div class="back"><h2 class="name"><span class="w" lang="en">Hexa</span> <span class="w" lang="en">Bloom</span></h2></div>
+      <div class="front"><div class="info">
+        <div class="who"><img src="assets/apps/hexa/icon.webp" width="64" height="64" loading="lazy" alt=""><div><p class="sub" data-tr="Sayı Birleştirme">Merge Puzzle</p><p class="kind" data-tr="iPhone ve iPad için bulmaca oyunu">Puzzle game for iPhone and iPad</p></div></div>
+        <p class="pitch" data-tr="Taşını dik, aynı sayıdan üç tanesini birleştir, altıgen bahçen çiçeklensin. Akıllı hamle zincir başlatır, dikkatsiz hamle bahçeyi yabani otlara bırakır.">Plant a tile, match three numbers and watch your hexagon garden bloom. A smart move starts a chain reaction. A careless one lets the weeds take over.</p>
+        <ul class="facts"><li data-tr="Yanında birleştirme yapmazsan otlar yayılır">Weeds spread unless you merge next to them</li><li data-tr="Bombalar birleştirdikçe kazanılır, rastgele gelmez">Bombs are earned by merging, never handed out</li><li data-tr="Dünya sıralaması, Apple veya Google ile yedekleme">Global leaderboard, backup with Apple or Google</li></ul>
+        <div class="btns"><a class="btn" href="https://apps.apple.com/app/id6753362719" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-apple"/></svg><span>App Store</span></a></div>
+        <div class="shots" role="group" aria-label="Screenshots" data-tr-label="Ekran görüntüleri">
+            <button type="button" class="shot" data-n="1" aria-label="Hexa Bloom, screenshot 1" data-tr-label="Hexa Bloom, ekran görüntüsü 1"><img src="assets/apps/hexa/1.webp" data-loc width="662" height="1439" loading="lazy" decoding="async" alt=""></button>
+            <button type="button" class="shot" data-n="2" aria-label="Hexa Bloom, screenshot 2" data-tr-label="Hexa Bloom, ekran görüntüsü 2"><img src="assets/apps/hexa/2.webp" data-loc width="662" height="1439" loading="lazy" decoding="async" alt=""></button>
+            <button type="button" class="shot" data-n="3" aria-label="Hexa Bloom, screenshot 3" data-tr-label="Hexa Bloom, ekran görüntüsü 3"><img src="assets/apps/hexa/3.webp" data-loc width="662" height="1439" loading="lazy" decoding="async" alt=""></button>
+            <button type="button" class="shot" data-n="4" aria-label="Hexa Bloom, screenshot 4" data-tr-label="Hexa Bloom, ekran görüntüsü 4"><img src="assets/apps/hexa/4.webp" data-loc width="662" height="1439" loading="lazy" decoding="async" alt=""></button>
+            <button type="button" class="shot" data-n="5" aria-label="Hexa Bloom, screenshot 5" data-tr-label="Hexa Bloom, ekran görüntüsü 5"><img src="assets/apps/hexa/5.webp" data-loc width="662" height="1439" loading="lazy" decoding="async" alt=""></button>
+        </div>
+        <p class="hint"><svg aria-hidden="true"><use href="#i-tap"/></svg><span data-tr="Bahçeye dokun">Tap the garden</span><output></output></p>
+      </div></div>
+    </section>
+    <section class="stop" id="secim-turkiye" data-k="secim">
+      <div class="back"><h2 class="name"><span class="w" lang="tr">Seçim</span> <span class="w" lang="tr">Türkiye</span></h2></div>
+      <div class="front"><div class="info">
+        <div class="who"><img src="assets/apps/secim/icon.webp" width="64" height="64" loading="lazy" alt=""><div><p class="sub" data-tr="Seçim simülasyonu">Election simulation</p><p class="kind" data-tr="iPhone, iPad ve Android için haber uygulaması">News app for iPhone, iPad and Android</p></div></div>
+        <p class="pitch" data-tr="Türkiye’nin 81 ilini kapsayan bir seçim simülasyonu. Günde bir oy ver, haritayı aç, hangi ilde kimin önde olduğunu gör.">An election simulation across all 81 provinces of Türkiye. Vote once a day, then open the map and see who leads where.</p>
+        <ul class="facts"><li data-tr="Bugünün, son 7 ve son 30 günün sonuçları">Results for today, the last 7 and the last 30 days</li><li data-tr="Yedi bölgenin oy payları yan yana">Vote shares compared across seven regions</li><li data-tr="Her oy kayıtlı, hiçbirinde kişisel bilgi yok">Every vote is on record, with no personal data</li></ul>
+        <div class="btns"><a class="btn" href="https://apps.apple.com/app/id6755725334" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-apple"/></svg><span>App Store</span></a><a class="btn" href="https://play.google.com/store/apps/details?id=co.ndalyanlar.election" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Google Play</span></a></div>
+        <div class="shots" role="group" aria-label="Screenshots" data-tr-label="Ekran görüntüleri">
+            <button type="button" class="shot" data-n="1" aria-label="Seçim Türkiye, screenshot 1" data-tr-label="Seçim Türkiye, ekran görüntüsü 1"><img src="assets/apps/secim/1.webp" width="662" height="1439" loading="lazy" decoding="async" alt=""></button>
+            <button type="button" class="shot" data-n="2" aria-label="Seçim Türkiye, screenshot 2" data-tr-label="Seçim Türkiye, ekran görüntüsü 2"><img src="assets/apps/secim/2.webp" width="662" height="1439" loading="lazy" decoding="async" alt=""></button>
+            <button type="button" class="shot" data-n="3" aria-label="Seçim Türkiye, screenshot 3" data-tr-label="Seçim Türkiye, ekran görüntüsü 3"><img src="assets/apps/secim/3.webp" width="662" height="1439" loading="lazy" decoding="async" alt=""></button>
+            <button type="button" class="shot" data-n="4" aria-label="Seçim Türkiye, screenshot 4" data-tr-label="Seçim Türkiye, ekran görüntüsü 4"><img src="assets/apps/secim/4.webp" width="662" height="1439" loading="lazy" decoding="async" alt=""></button>
+            <button type="button" class="shot" data-n="5" aria-label="Seçim Türkiye, screenshot 5" data-tr-label="Seçim Türkiye, ekran görüntüsü 5"><img src="assets/apps/secim/5.webp" width="662" height="1439" loading="lazy" decoding="async" alt=""></button>
+        </div>
+        <p class="hint"><svg aria-hidden="true"><use href="#i-tap"/></svg><span data-tr="Sandığa dokun, oy at">Tap the box to cast a ballot</span><output></output></p>
+      </div></div>
+    </section>
+    <section class="stop right" id="randevu" data-k="randevu">
+      <div class="back"><h2 class="name"><span class="w" lang="tr">Randevu+</span></h2></div>
+      <div class="front"><div class="info">
+        <div class="who"><img src="assets/apps/randevu/icon.webp" width="64" height="64" loading="lazy" alt=""><div><p class="sub" data-tr="Salon randevusu">Salon booking</p><p class="kind" data-tr="iPhone, iPad ve Android için yaşam uygulaması">Lifestyle app for iPhone, iPad and Android</p></div></div>
+        <p class="pitch" data-tr="Yakınındaki kuaför, berber ve güzellik salonlarını bul, hizmetini ve saatini seç, randevunu saniyeler içinde al. Telefon yok, sıra yok.">Find the hairdressers, barbers and beauty salons near you, pick a service and a time, and book in seconds. No phone calls, no waiting in line.</p>
+        <ul class="facts"><li data-tr="Haritada arama, puanlar ve yorumlar">Search on the map, with ratings and reviews</li><li data-tr="Hatırlatmalar, kolay değişiklik ve iptal">Reminders, and easy changes or cancellations</li><li data-tr="Müşteriler için ücretsiz, salonda QR ile doğrulama">Free for customers, with QR check-in at the salon</li></ul>
+        <div class="btns"><a class="btn" href="https://apps.apple.com/app/id6759671495" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-apple"/></svg><span>App Store</span></a><a class="btn" href="https://play.google.com/store/apps/details?id=com.ndalyanlar.randevu_plus" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Google Play</span></a><a class="btn" href="https://randevuplusapp.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-web"/></svg><span>randevuplusapp.com</span></a></div>
+        <div class="shots" role="group" aria-label="Screenshots" data-tr-label="Ekran görüntüleri">
+            <button type="button" class="shot" data-n="1" aria-label="Randevu+, screenshot 1" data-tr-label="Randevu+, ekran görüntüsü 1"><img src="assets/apps/randevu/1.webp" width="666" height="1441" loading="lazy" decoding="async" alt=""></button>
+            <button type="button" class="shot" data-n="2" aria-label="Randevu+, screenshot 2" data-tr-label="Randevu+, ekran görüntüsü 2"><img src="assets/apps/randevu/2.webp" width="1331" height="1440" loading="lazy" decoding="async" alt=""></button>
+            <button type="button" class="shot" data-n="3" aria-label="Randevu+, screenshot 3" data-tr-label="Randevu+, ekran görüntüsü 3"><img src="assets/apps/randevu/3.webp" width="666" height="1441" loading="lazy" decoding="async" alt=""></button>
+            <button type="button" class="shot" data-n="4" aria-label="Randevu+, screenshot 4" data-tr-label="Randevu+, ekran görüntüsü 4"><img src="assets/apps/randevu/4.webp" width="666" height="1441" loading="lazy" decoding="async" alt=""></button>
+        </div>
+        <p class="hint"><svg aria-hidden="true"><use href="#i-tap"/></svg><span data-tr="Dokun, makas çalışsın">Tap for a quick trim</span><output></output></p>
+      </div></div>
+    </section>
+    <section class="stop" id="randevu-isyerim" data-k="isyerim">
+      <div class="back"><h2 class="name"><span class="w" lang="tr">Randevu+</span> <span class="w" data-own data-tr="İşyerim">for Business</span></h2></div>
+      <div class="front"><div class="info">
+        <div class="who"><img src="assets/apps/isyerim/icon.webp" width="64" height="64" loading="lazy" alt=""><div><p class="sub" data-tr="Salon yönetimi">Salon management</p><p class="kind" data-tr="iPhone, iPad ve Android için iş uygulaması, abonelik gerektirir">Business app for iPhone, iPad and Android, subscription required</p></div></div>
+        <p class="pitch" data-tr="Randevu+’ın işletme tarafı. Müşteriler kendi randevusunu alırken salonlar randevuyu, ekibi, hizmetleri ve şubeleri tek uygulamadan yönetiyor.">The other side of Randevu+. Salon owners run their appointments, staff, services and branches from one app while customers book on their own.</p>
+        <ul class="facts"><li data-tr="Tüm ekip için günlük akış ve takvim">Daily timeline and calendar for the whole team</li><li data-tr="Gelen istekleri anında onayla veya reddet">Approve or decline requests as they come in</li><li data-tr="Ciro ve bekleyen istekler tek ekranda">Revenue and pending requests on one screen</li></ul>
+        <div class="btns"><a class="btn" href="https://apps.apple.com/app/id6759731141" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-apple"/></svg><span>App Store</span></a><a class="btn" href="https://play.google.com/store/apps/details?id=com.ndalyanlar.randevu_plus_admin" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Google Play</span></a><a class="btn" href="https://randevuplusapp.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-web"/></svg><span>randevuplusapp.com</span></a></div>
+        <div class="shots" role="group" aria-label="Screenshots" data-tr-label="Ekran görüntüleri">
+            <button type="button" class="shot" data-n="1" aria-label="Randevu+ for Business, screenshot 1" data-tr-label="Randevu+ for Business, ekran görüntüsü 1"><img src="assets/apps/isyerim/1.webp" data-loc width="666" height="1441" loading="lazy" decoding="async" alt=""></button>
+            <button type="button" class="shot" data-n="2" aria-label="Randevu+ for Business, screenshot 2" data-tr-label="Randevu+ for Business, ekran görüntüsü 2"><img src="assets/apps/isyerim/2.webp" data-loc width="1331" height="1440" loading="lazy" decoding="async" alt=""></button>
+            <button type="button" class="shot" data-n="3" aria-label="Randevu+ for Business, screenshot 3" data-tr-label="Randevu+ for Business, ekran görüntüsü 3"><img src="assets/apps/isyerim/3.webp" data-loc width="1331" height="1440" loading="lazy" decoding="async" alt=""></button>
+            <button type="button" class="shot" data-n="4" aria-label="Randevu+ for Business, screenshot 4" data-tr-label="Randevu+ for Business, ekran görüntüsü 4"><img src="assets/apps/isyerim/4.webp" data-loc width="1331" height="1440" loading="lazy" decoding="async" alt=""></button>
+        </div>
+        <p class="hint"><svg aria-hidden="true"><use href="#i-tap"/></svg><span data-tr="Zile bas, takvim dolsun">Ring the bell, fill the calendar</span><output></output></p>
+      </div></div>
+    </section>
+    <section class="stop right" id="follow-scope" data-k="follow">
+      <div class="back"><h2 class="name"><span class="w" lang="en">Follow</span> <span class="w" lang="en">Scope</span></h2></div>
+      <div class="front"><div class="info">
+        <div class="who"><img src="assets/apps/follow/icon.webp" width="64" height="64" loading="lazy" alt=""><div><p class="sub" data-tr="Instagram verin, anlaşılır hâlde">Instagram data, explained</p><p class="kind" data-tr="iPhone ve iPad için sosyal uygulama">Social app for iPhone and iPad</p></div></div>
+        <p class="pitch" data-tr="Instagram’dan indirdiğin veri dosyasını aç; takipçilerini, beğenilerini, yorumlarını ve aramalarını net gör. Şifreni istemez, verin telefonundan çıkmaz.">Open the data file you download from Instagram and see your account clearly: followers, likes, comments, searches. It never asks for your password and nothing leaves your phone.</p>
+        <ul class="facts"><li data-tr="Seni kim takip ediyor, kim etmiyor">Who follows you back and who doesn’t</li><li data-tr="Kişi kişi beğeni ve yorum dökümü">Likes and comments broken down by person</li><li data-tr="Türkçe ve İngilizce">In English and Turkish</li></ul>
+        <div class="btns"><a class="btn" href="https://apps.apple.com/app/id6755387946" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-apple"/></svg><span>App Store</span></a></div>
+        <div class="shots" role="group" aria-label="Screenshots" data-tr-label="Ekran görüntüleri">
+            <button type="button" class="shot" data-n="1" aria-label="Follow Scope, screenshot 1" data-tr-label="Follow Scope, ekran görüntüsü 1"><img src="assets/apps/follow/1.webp" width="666" height="1441" loading="lazy" decoding="async" alt=""></button>
+            <button type="button" class="shot" data-n="2" aria-label="Follow Scope, screenshot 2" data-tr-label="Follow Scope, ekran görüntüsü 2"><img src="assets/apps/follow/2.webp" width="666" height="1441" loading="lazy" decoding="async" alt=""></button>
+            <button type="button" class="shot" data-n="3" aria-label="Follow Scope, screenshot 3" data-tr-label="Follow Scope, ekran görüntüsü 3"><img src="assets/apps/follow/3.webp" width="666" height="1441" loading="lazy" decoding="async" alt=""></button>
+            <button type="button" class="shot" data-n="4" aria-label="Follow Scope, screenshot 4" data-tr-label="Follow Scope, ekran görüntüsü 4"><img src="assets/apps/follow/4.webp" width="666" height="1441" loading="lazy" decoding="async" alt=""></button>
+        </div>
+        <p class="hint"><svg aria-hidden="true"><use href="#i-tap"/></svg><span data-tr="Dokun, kalpler saçılsın">Tap to scatter the hearts</span><output></output></p>
+      </div></div>
+    </section>
+    <section class="stop" id="apple-pie" data-k="pie">
+      <div class="back"><h2 class="name"><span class="w" lang="en">Apple</span> <span class="w" lang="en">Pie</span></h2></div>
+      <div class="front"><div class="info">
+        <div class="who"><img src="assets/apps/pie/icon.webp" width="64" height="64" loading="lazy" alt=""><div><p class="sub" data-tr="Kelime oyunu">Word game</p><p class="kind" data-tr="Android için kelime oyunu">Word game for Android</p></div></div>
+        <p class="pitch" data-tr="Dört resim, bir gizli kelime. Çarkı çevir, kategorini al, resimlere dikkatle bak ve eksik harfleri tamamla.">Four pictures, one hidden word. Spin the wheel for a category, look closely at the pictures and fill in the missing letters.</p>
+        <ul class="facts"><li data-tr="Çarkta dört kategori">Four categories on the wheel</li><li data-tr="Her kelimede üç can">Three lives per word</li><li data-tr="En iyi tahmincilere skor tablosu">A scoreboard for the best guessers</li></ul>
+        <div class="btns"><a class="btn" href="https://play.google.com/store/apps/details?id=com.redclick.apple_pie" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Google Play</span></a></div>
+        <div class="shots" role="group" aria-label="Screenshots" data-tr-label="Ekran görüntüleri">
+            <button type="button" class="shot" data-n="1" aria-label="Apple Pie, screenshot 1" data-tr-label="Apple Pie, ekran görüntüsü 1"><img src="assets/apps/pie/1.webp" width="555" height="1200" loading="lazy" decoding="async" alt=""></button>
+            <button type="button" class="shot" data-n="2" aria-label="Apple Pie, screenshot 2" data-tr-label="Apple Pie, ekran görüntüsü 2"><img src="assets/apps/pie/2.webp" width="899" height="1200" loading="lazy" decoding="async" alt=""></button>
+            <button type="button" class="shot" data-n="3" aria-label="Apple Pie, screenshot 3" data-tr-label="Apple Pie, ekran görüntüsü 3"><img src="assets/apps/pie/3.webp" width="899" height="1200" loading="lazy" decoding="async" alt=""></button>
+            <button type="button" class="shot" data-n="4" aria-label="Apple Pie, screenshot 4" data-tr-label="Apple Pie, ekran görüntüsü 4"><img src="assets/apps/pie/4.webp" width="555" height="1200" loading="lazy" decoding="async" alt=""></button>
+        </div>
+        <p class="hint"><svg aria-hidden="true"><use href="#i-tap"/></svg><span data-tr="Ağacı salla">Shake the tree</span><output></output></p>
+      </div></div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title" data-i18n="contact.title">Contact</h2>
-            <p class="contact-subtitle" data-i18n="contact.subtitle">Get in touch with me for your projects</p>
-            <div class="contact-grid">
-                <a href="mailto:ndalyanlar@gmail.com" class="contact-card">
-                    <div class="contact-icon">📧</div>
-                    <h3>Email</h3>
-                    <p>ndalyanlar@gmail.com</p>
-                </a>
-                <a href="https://www.linkedin.com/in/ndalyanlar/" target="_blank" class="contact-card">
-                    <div class="contact-icon">💼</div>
-                    <h3>LinkedIn</h3>
-                    <p>@ndalyanlar</p>
-                </a>
-                <a href="https://github.com/ndalyanlar" target="_blank" class="contact-card">
-                    <div class="contact-icon">💻</div>
-                    <h3>GitHub</h3>
-                    <p>@ndalyanlar</p>
-                </a>
-                <a href="https://twitter.com/ndalyanlar" target="_blank" class="contact-card">
-                    <div class="contact-icon">🐦</div>
-                    <h3>Twitter</h3>
-                    <p>@ndalyanlar</p>
-                </a>
-            </div>
-        </div>
-    </section>
+    <div class="deep" id="below">
+      <section class="layer soil">
+        <h2 data-tr="Yüzeyin altı">Below the surface</h2>
+        <p class="big" data-tr="Dart ile yazıyor, Flutter ile çiziyorum. Oyunlar Flame üzerinde koşuyor, durum Riverpod ya da Bloc’ta yaşıyor, her ekran Figma’da başlıyor.">I write in Dart and draw with Flutter. Games run on Flame, state lives in Riverpod or Bloc, and every screen starts in Figma.</p>
+      </section>
+      <svg class="tunnel" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path id="tunnel" d="M-40 120 C 180 40 260 250 470 210 S 720 40 900 130 S 1180 300 1480 170" fill="none"/><g class="crawler"><ellipse cx="-9" rx="8" ry="5.6"/><ellipse cx="1" rx="4" ry="3.4"/><circle cx="9" r="4.8"/><path d="M1-2l-5-9M2-2l2-10M3-2l8-8M1 2l-5 9M2 2l2 10M3 2l8 8M12-3l6-5M12 3l6 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><animateMotion dur="38s" begin="-2s" repeatCount="indefinite" rotate="auto"><mpath href="#tunnel"/></animateMotion></g><g class="crawler"><ellipse cx="-9" rx="8" ry="5.6"/><ellipse cx="1" rx="4" ry="3.4"/><circle cx="9" r="4.8"/><path d="M1-2l-5-9M2-2l2-10M3-2l8-8M1 2l-5 9M2 2l2 10M3 2l8 8M12-3l6-5M12 3l6 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><animateMotion dur="38s" begin="-4.2s" repeatCount="indefinite" rotate="auto"><mpath href="#tunnel"/></animateMotion></g><g class="crawler"><ellipse cx="-9" rx="8" ry="5.6"/><ellipse cx="1" rx="4" ry="3.4"/><circle cx="9" r="4.8"/><path d="M1-2l-5-9M2-2l2-10M3-2l8-8M1 2l-5 9M2 2l2 10M3 2l8 8M12-3l6-5M12 3l6 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><animateMotion dur="38s" begin="-6.1s" repeatCount="indefinite" rotate="auto"><mpath href="#tunnel"/></animateMotion></g><g class="crawler"><ellipse cx="-9" rx="8" ry="5.6"/><ellipse cx="1" rx="4" ry="3.4"/><circle cx="9" r="4.8"/><path d="M1-2l-5-9M2-2l2-10M3-2l8-8M1 2l-5 9M2 2l2 10M3 2l8 8M12-3l6-5M12 3l6 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><animateMotion dur="44s" begin="-21s" repeatCount="indefinite" rotate="auto"><mpath href="#tunnel"/></animateMotion></g><g class="crawler"><ellipse cx="-9" rx="8" ry="5.6"/><ellipse cx="1" rx="4" ry="3.4"/><circle cx="9" r="4.8"/><path d="M1-2l-5-9M2-2l2-10M3-2l8-8M1 2l-5 9M2 2l2 10M3 2l8 8M12-3l6-5M12 3l6 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><animateMotion dur="44s" begin="-23.5s" repeatCount="indefinite" rotate="auto"><mpath href="#tunnel"/></animateMotion></g><g class="crawler"><ellipse cx="-9" rx="8" ry="5.6"/><ellipse cx="1" rx="4" ry="3.4"/><circle cx="9" r="4.8"/><path d="M1-2l-5-9M2-2l2-10M3-2l8-8M1 2l-5 9M2 2l2 10M3 2l8 8M12-3l6-5M12 3l6 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><animateMotion dur="38s" begin="-30s" repeatCount="indefinite" rotate="auto"><mpath href="#tunnel"/></animateMotion></g></svg>
+      <section class="layer mantle">
+        <h2 data-tr="Açık kaynak">Open source</h2>
+        <ul class="repos"><li><a href="https://github.com/ndalyanlar/ants_and_bugs" target="_blank" rel="noopener"><b translate="no">ants_<wbr>and_<wbr>bugs</b><span data-tr="Ants &amp; Bugs’ın kaynak kodu">The source code of Ants &amp; Bugs</span></a></li><li><a href="https://github.com/ndalyanlar/what_is_state_management_cost_on_flutter" target="_blank" rel="noopener"><b translate="no">what_<wbr>is_<wbr>state_<wbr>management_<wbr>cost_<wbr>on_<wbr>flutter</b><span data-tr="Flutter’da durum yönetiminin maliyeti ne?">What does state management cost in Flutter?</span></a></li><li><a href="https://github.com/ndalyanlar/Dart-Frog-with-Hive" target="_blank" rel="noopener"><b translate="no">Dart-<wbr>Frog-<wbr>with-<wbr>Hive</b><span data-tr="Hive ile veri saklayan Dart Frog sunucusu">A Dart Frog backend with Hive storage</span></a></li><li><a href="https://github.com/ndalyanlar/live_activity_flutter_example" target="_blank" rel="noopener"><b translate="no">live_<wbr>activity_<wbr>flutter_<wbr>example</b><span data-tr="Flutter uygulamasından iOS Live Activities">iOS Live Activities from a Flutter app</span></a></li></ul>
+        <a class="more" href="https://github.com/ndalyanlar" target="_blank" rel="noopener" data-tr="GitHub’daki tüm projeler">All projects on GitHub</a>
+      </section>
+      <section class="layer core" id="contact">
+        <h2 data-tr="Çekirdeğe ulaştın. Merhaba de.">You reached the core. Say hello.</h2>
+        <a class="mail" href="mailto:ndalyanlar@gmail.com"><span>ndalyanlar</span><span>@gmail.com</span></a>
+        <nav class="links" aria-label="Profiles" data-tr-label="Profiller">
+          <a href="https://apps.apple.com/us/developer/nihatcan-dalyanlar/id1843719930" target="_blank" rel="noopener">App Store</a>
+          <a href="https://play.google.com/store/apps/dev?id=6274098783372977341" target="_blank" rel="noopener">Google Play</a>
+          <a href="https://github.com/ndalyanlar" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/ndalyanlar/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://twitter.com/ndalyanlar" target="_blank" rel="noopener">Twitter</a>
+        </nav>
+        <footer><span>© 2026 Nihatcan Dalyanlar</span><a href="#top" data-tr="Yüzeye dön">Back to the surface</a></footer>
+      </section>
+    </div>
+  </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 Nihatcan Dalyanlar — <span data-i18n="footer.rights">All rights reserved</span>.</p>
-        </div>
-    </footer>
+  <dialog class="map" aria-label="Map" data-tr-label="Harita">
+    <button type="button" class="x" aria-label="Close" data-tr-label="Kapat"><svg><use href="#i-x"/></svg></button>
+    <img class="peek" alt="" width="256" height="256" hidden>
+    <ul><li><a href="#ants-and-bugs" data-k="ants"><span lang="en">Ants</span> <span lang="en">&amp; Bugs</span></a></li><li><a href="#hexa-bloom" data-k="hexa"><span lang="en">Hexa</span> <span lang="en">Bloom</span></a></li><li><a href="#secim-turkiye" data-k="secim"><span lang="tr">Seçim</span> <span lang="tr">Türkiye</span></a></li><li><a href="#randevu" data-k="randevu"><span lang="tr">Randevu+</span></a></li><li><a href="#randevu-isyerim" data-k="isyerim"><span lang="tr">Randevu+</span> <span data-own data-tr="İşyerim">for Business</span></a></li><li><a href="#follow-scope" data-k="follow"><span lang="en">Follow</span> <span lang="en">Scope</span></a></li><li><a href="#apple-pie" data-k="pie"><span lang="en">Apple</span> <span lang="en">Pie</span></a></li><li><a href="#below" data-k="below" data-tr="Yüzeyin altı">Below the surface</a></li><li><a href="#contact" data-k="core" data-tr="İletişim">Contact</a></li></ul>
+  </dialog>
 
-    <script src="script.js"></script>
+  <dialog class="gallery" aria-label="Screenshots" data-tr-label="Ekran görüntüleri">
+    <button type="button" class="x" aria-label="Close" data-tr-label="Kapat"><svg><use href="#i-x"/></svg></button>
+    <div class="reel" tabindex="0"></div>
+  </dialog>
+
+  <script type="module" src="script.js"></script>
 </body>
 </html>
-
